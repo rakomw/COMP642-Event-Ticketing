@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Ticketing</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/">Event Ticketing</a>
+      <button type="button" data-view="catalog">Events</button>
+      <button type="button" data-view="trending">Trending</button>
+      <button type="button" data-view="history" id="history-link" hidden>Orders</button>
+      <button type="button" data-view="admin" id="admin-link" hidden>Admin</button>
+      <button type="button" data-view="account" id="account-link">Sign in</button>
+      <button type="button" id="sign-out" hidden>Sign out</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="catalog">
+      <h1>Find an event</h1>
+      <form id="search" class="inline">
+        <label>Search <input name="q" type="search" placeholder="Event name" maxlength="100"></label>
+        <label>Category <select name="category">
+          <option value="">All categories</option>
+          <option value="concert">Concert</option><option value="conference">Conference</option>
+          <option value="sports">Sports</option><option value="university">University</option>
+          <option value="workshop">Workshop</option><option value="community">Community</option>
+        </select></label>
+      </form>
+      <div id="catalog-results" class="cards" aria-live="polite"></div>
+    </section>
+    <section id="detail" hidden>
+      <p id="detail-meta" class="muted"></p>
+      <h1 id="detail-title"></h1>
+      <div id="detail-content"></div>
+      <h2>Tickets</h2>
+      <p id="registration-window" class="muted"></p>
+      <p id="checkout-availability" role="status" hidden></p>
+      <div id="detail-tickets"></div>
+      <form id="checkout" class="inline" hidden>
+        <label>Ticket type <select name="ticket_type_id" required></select></label>
+        <label>Quantity <input name="quantity" type="number" value="1" min="1" max="1000" required></label>
+        <button class="primary">Buy with simulated payment</button>
+      </form>
+      <p id="checkout-sign-in" hidden>Sign in to buy tickets.</p>
+      <h2>Reviews</h2>
+      <div id="detail-reviews"></div>
+      <form id="review" hidden>
+        <label>Rating <select name="rating">
+          <option value="5">5</option><option value="4">4</option><option value="3">3</option>
+          <option value="2">2</option><option value="1">1</option>
+        </select></label>
+        <label>Comment <textarea name="comment" maxlength="2000" required></textarea></label>
+        <button class="primary">Submit review</button>
+      </form>
+    </section>
+    <section id="payment" hidden>
+      <h1 tabindex="-1">Payment</h1>
+      <section class="panel checkout-panel">
+        <h2>Order summary</h2>
+        <p id="payment-summary"></p>
+        <p>Total <strong id="payment-total"></strong></p>
+        <form id="confirm-payment" autocomplete="off">
+          <fieldset class="mock-card" disabled>
+            <legend>Mock payment</legend>
+            <label>Name on card <input type="text" placeholder="Cardholder name"></label>
+            <label>Card number <input type="text" placeholder="•••• •••• •••• ••••"></label>
+            <div class="card-fields">
+              <label>Expiration date <input type="text" placeholder="MM / YY"></label>
+              <label>Security code <input type="text" placeholder="•••"></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit" class="primary">Confirm Payment</button>
+            <button type="button" id="payment-back">Back to event</button>
+          </div>
+        </form>
+      </section>
+    </section>
+    <section id="receipt" hidden>
+      <h1 tabindex="-1">Order confirmed</h1>
+      <section class="panel checkout-panel" id="receipt-panel" hidden>
+        <h2 id="receipt-order"></h2>
+        <p id="receipt-date" class="muted"></p>
+        <ul id="receipt-items" class="receipt-items"></ul>
+        <p>Total paid <strong id="receipt-total"></strong></p>
+        <p id="receipt-reference" class="muted"></p>
+        <div class="actions">
+          <button type="button" id="save-ticket" class="primary">Save ticket as PDF</button>
+          <button type="button" id="email-ticket">Email ticket</button>
+        </div>
+        <p id="receipt-email" class="muted"></p>
+      </section>
+    </section>
+    <section id="trending" hidden>
+      <h1>Trending events</h1>
+      <div class="columns">
+        <section class="panel">
+          <h2>Most Viewed</h2>
+          <ol id="view-rankings" class="ranking"></ol>
+        </section>
+        <section class="panel">
+          <h2>Most Booked</h2>
+          <ol id="booking-rankings" class="ranking"></ol>
+        </section>
+      </div>
+    </section>
+    <section id="account" hidden>
+      <h1>Account</h1>
+      <div class="columns">
+        <form id="login" class="panel">
+          <h2>Sign in</h2>
+          <label>Email <input name="email" type="email" autocomplete="username" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary">Sign in</button>
+        </form>
+        <form id="register" class="panel">
+          <h2>Create an account</h2>
+          <label>Name <input name="display_name" maxlength="120" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Password (12 or more characters) <input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+          <button class="primary">Register</button>
+        </form>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <h1>Order history</h1>
+      <div id="orders"></div>
+    </section>
+    <section id="admin" hidden>
+      <h1>Event administration</h1>
+      <div class="columns">
+        <form id="event-editor" class="panel">
+          <h2>Event</h2>
+          <label>Event <select name="event_id"></select></label>
+          <label>Title <input name="title" maxlength="200" required></label>
+          <label>Category <input name="category" maxlength="60" required></label>
+          <label>Venue <select name="venue_id" required></select></label>
+          <label>Starts <input type="datetime-local" name="starts_at" required></label>
+          <label>Ends <input type="datetime-local" name="ends_at" required></label>
+          <label>Registration opens <input type="datetime-local" name="registration_starts_at" required></label>
+          <label>Registration closes <input type="datetime-local" name="registration_ends_at" required></label>
+          <label>Status <select name="status"><option>draft</option><option>published</option><option>cancelled</option></select></label>
+          <button class="primary">Save event</button>
+        </form>
+        <form id="ticket-editor" class="panel">
+          <h2>Ticket type</h2>
+          <p id="ticket-context" class="muted">Select an existing event.</p>
+          <fieldset disabled>
+            <label>Ticket type <select name="ticket_id"></select></label>
+            <label>Name <input name="name" maxlength="80" required></label>
+            <label>Price in cents <input name="price_cents" type="number" min="0" max="100000000" required></label>
+            <label>Capacity <input name="capacity" type="number" min="0" max="1000000" required></label>
+            <button class="primary">Save ticket type</button>
+          </fieldset>
+        </form>
+        <form id="venue-editor" class="panel">
+          <h2>Create venue</h2>
+          <label>Venue name <input name="name" maxlength="150" required></label>
+          <label>Street address <input name="address" maxlength="200" required></label>
+          <label>City <input name="city" maxlength="100" required></label>
+          <label>State or region <input name="state" maxlength="40" required></label>
+          <label>Venue capacity <input name="capacity" type="number" min="1" max="2147483647" required></label>
+          <button class="primary">Create venue</button>
+        </form>
+      </div>
+      <h2>Inventory</h2><div id="admin-inventory"></div>
+      <h2>Sales and reviews by event</h2><div id="admin-sales"></div>
+      <h2>Most viewed events</h2><div id="admin-views"></div>
+    </section>
+  </main>
+</body>
+</html>

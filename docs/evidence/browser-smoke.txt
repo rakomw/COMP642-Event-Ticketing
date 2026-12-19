@@ -1,0 +1,3 @@
+Chromium verified registration, catalog, event detail, purchase, review, history and ten trending events.
+Chromium verified administrator sign-in, event creation and publication, ticket creation and update, inventory, sales and activity.
+Chromium verified the mobile-width catalog fits the viewport. No JavaScript errors.

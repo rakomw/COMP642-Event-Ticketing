@@ -1,0 +1,51 @@
+{
+  tags: [
+    'Demo'
+  ]
+}
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      eventId: 1
+    },
+    name: 'eventId_1',
+    unique: true
+  },
+  {
+    v: 2,
+    key: {
+      tags: 1
+    },
+    name: 'tags_1'
+  },
+  {
+    v: 2,
+    key: {
+      'speakers.name': 1
+    },
+    name: 'speakers.name_1'
+  },
+  {
+    v: 2,
+    key: {
+      genres: 1
+    },
+    name: 'genres_1'
+  },
+  {
+    v: 2,
+    key: {
+      'reviews.rating': 1
+    },
+    name: 'reviews.rating_1'
+  }
+]
+Temporary document inserted, read, updated and deleted.

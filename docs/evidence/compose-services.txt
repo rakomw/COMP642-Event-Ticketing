@@ -1,0 +1,6 @@
+NAME                                IMAGE                        COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+ticketing-course-final-api-1        ticketing-course-final-api   "sh -c 'alembic upgr…"   api        12 seconds ago   Up 5 seconds (healthy)    127.0.0.1:58001->8000/tcp
+ticketing-course-final-mongo-1      mongo:8.0                    "docker-entrypoint.s…"   mongo      12 seconds ago   Up 11 seconds (healthy)   27017/tcp
+ticketing-course-final-postgres-1   postgres:17                  "docker-entrypoint.s…"   postgres   12 seconds ago   Up 11 seconds (healthy)   5432/tcp
+ticketing-course-final-redis-1      redis:7.4                    "docker-entrypoint.s…"   redis      12 seconds ago   Up 11 seconds (healthy)   6379/tcp
+{"status":"ok","stores":{"postgres":"ok","mongo":"ok","redis":"ok"}}

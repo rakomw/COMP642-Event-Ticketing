@@ -1,0 +1,68 @@
+erDiagram
+    USERS ||--o{ ORDERS : places
+    VENUES ||--o{ EVENTS : hosts
+    EVENTS ||--o{ TICKET_TYPES : offers
+    ORDERS ||--o{ ORDER_ITEMS : contains
+    TICKET_TYPES ||--o{ ORDER_ITEMS : purchased_as
+    ORDERS ||--o{ PAYMENTS : records
+    USERS {
+        bigint id PK
+        varchar email UK
+        varchar display_name
+        text password_hash
+        varchar role
+        timestamptz created_at
+    }
+    VENUES {
+        bigint id PK
+        varchar name
+        varchar address
+        varchar city
+        varchar state
+        int capacity
+        timestamptz created_at
+    }
+    EVENTS {
+        bigint id PK
+        bigint venue_id FK
+        varchar title
+        varchar category
+        timestamptz starts_at
+        timestamptz ends_at
+        timestamptz registration_starts_at
+        timestamptz registration_ends_at
+        varchar status
+        timestamptz created_at
+    }
+    TICKET_TYPES {
+        bigint id PK
+        bigint event_id FK
+        varchar name
+        bigint price_cents
+        int capacity
+        int sold_count
+        timestamptz created_at
+    }
+    ORDERS {
+        bigint id PK
+        bigint user_id FK
+        varchar status
+        bigint total_cents
+        timestamptz created_at
+    }
+    ORDER_ITEMS {
+        bigint id PK
+        bigint order_id FK
+        bigint ticket_type_id FK
+        int quantity
+        bigint unit_price_cents
+    }
+    PAYMENTS {
+        bigint id PK
+        bigint order_id FK
+        bigint amount_cents
+        varchar method
+        varchar status
+        varchar transaction_ref UK
+        timestamptz created_at
+    }

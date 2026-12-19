@@ -1,0 +1,75 @@
+
+SQL-1 — All events at a venue
+id | title | category | starts_at | venue
+1010001 | AI and Data Science Conference | conference | 2026-12-13 19:00:00+00:00 | Sierra Convention Center
+1010005 | Student Research Expo | university | 2026-12-29 19:00:00+00:00 | Sierra Convention Center
+1010007 | Modern Data Systems Summit | conference | 2027-01-06 19:00:00+00:00 | Sierra Convention Center
+
+SQL-2 — Tickets purchased by a user
+order_id | event | ticket_type | quantity | unit_price_cents | created_at
+1 | AI and Data Science Conference | General | 1 | 2500 | 2026-10-15 00:00:00+00:00
+1 | Valley Alternative Live | Premium | 5 | 4800 | 2026-10-15 00:00:00+00:00
+8 | Foothill Jazz Night | General | 2 | 4600 | 2026-09-15 07:00:00+00:00
+8 | Introduction to Printmaking | Premium | 1 | 6900 | 2026-09-15 07:00:00+00:00
+15 | Build a Data Dashboard | General | 3 | 3100 | 2026-08-15 14:00:00+00:00
+15 | Matador Basketball Invitational | Premium | 1 | 5400 | 2026-08-15 14:00:00+00:00
+
+SQL-3 — Total tickets sold per event
+id | title | tickets_sold
+1010002 | Valley Alternative Live | 13
+1010001 | AI and Data Science Conference | 12
+1010003 | Build a Data Dashboard | 8
+1010006 | Neighborhood Makers Market | 8
+1010005 | Student Research Expo | 6
+1010008 | Foothill Jazz Night | 6
+1010009 | Introduction to Printmaking | 5
+1010004 | Matador Basketball Invitational | 4
+1010007 | Modern Data Systems Summit | 4
+1010012 | Community Garden Exchange | 4
+1010011 | Campus Film Showcase | 3
+1010010 | Valley Volleyball Finals | 2
+
+SQL-4 — Remaining inventory for an event
+id | title | ticket_type_id | ticket_type | type_remaining | event_remaining
+1010001 | AI and Data Science Conference | 1020001 | General | 58 | 58
+1010001 | AI and Data Science Conference | 1020002 | Premium | 0 | 58
+
+SQL-5 — Total revenue per event
+id | title | revenue_cents
+1010002 | Valley Alternative Live | 54400
+1010001 | AI and Data Science Conference | 50000
+1010006 | Neighborhood Makers Market | 36000
+1010008 | Foothill Jazz Night | 31600
+1010003 | Build a Data Dashboard | 28800
+1010009 | Introduction to Printmaking | 28500
+1010005 | Student Research Expo | 26200
+1010012 | Community Garden Exchange | 23200
+1010007 | Modern Data Systems Summit | 21200
+1010011 | Campus Film Showcase | 18500
+1010004 | Matador Basketball Invitational | 17600
+1010010 | Valley Volleyball Finals | 12400
+
+SQL-6 — Customers who purchased the most tickets
+id | display_name | tickets_purchased
+6 | Buyer 5 | 18
+2 | Buyer 1 | 13
+7 | Buyer 6 | 12
+3 | Buyer 2 | 9
+4 | Buyer 3 | 9
+5 | Buyer 4 | 9
+8 | Buyer 7 | 5
+
+SQL-7 — Events whose ticket sales exceed a threshold
+id | title | tickets_sold
+1010002 | Valley Alternative Live | 13
+1010001 | AI and Data Science Conference | 12
+1010003 | Build a Data Dashboard | 8
+1010006 | Neighborhood Makers Market | 8
+1010005 | Student Research Expo | 6
+1010008 | Foothill Jazz Night | 6
+
+SQL-8 — Monthly ticket revenue in UTC
+month | revenue_cents
+2026-08-01 | 150300
+2026-09-01 | 97200
+2026-10-01 | 100900

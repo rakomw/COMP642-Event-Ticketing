@@ -1,0 +1,20 @@
+{
+  "event_id": 1010001,
+  "environment": "Docker Compose on one Linux host; PostgreSQL 17, MongoDB 8.0, Redis 7.4",
+  "measurements": {
+    "uncached": {
+      "count": 20,
+      "min_ms": 2.746446,
+      "max_ms": 7.57987,
+      "mean_ms": 4.8676207,
+      "median_ms": 4.520033
+    },
+    "cached": {
+      "count": 20,
+      "min_ms": 1.144728,
+      "max_ms": 3.485018,
+      "mean_ms": 2.2508651,
+      "median_ms": 2.1143609999999997
+    }
+  }
+}

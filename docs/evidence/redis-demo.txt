@@ -1,0 +1,14 @@
+MISS: AI and Data Science Conference | SQL venue and tickets + Mongo content | Redis TTL 60s
+HIT: AI and Data Science Conference | SQL venue and tickets + Mongo content | Redis TTL 60s
+Redis sorted-set score: 36 -> 38
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:35394 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:44770 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:35410 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     Event 1010001 MISS fetched from PostgreSQL and MongoDB
+api-1  | INFO:     Redis cached event:detail:1010001 for 60 seconds
+api-1  | INFO:     127.0.0.1:36370 - "GET /events/1010001 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:36378 - "GET /events/1010001 HTTP/1.1" 200 OK

@@ -1,0 +1,282 @@
+M-1 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ac'),
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.',
+    kind: 'conference',
+    reviews: [
+      {
+        userId: 2,
+        rating: 5,
+        comment: 'Excellent speakers.',
+        createdAt: ISODate('2026-10-15T00:00:00.000Z')
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'RAG',
+          'Generative AI'
+        ]
+      },
+      {
+        name: 'Sam Rivera',
+        organization: 'CSUN',
+        topics: [
+          'Data Systems'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+M-2 (2 matches)
+[
+  {
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.'
+  },
+  {
+    eventId: 1010007,
+    description: 'Program and guest information for Modern Data Systems Summit.'
+  }
+]
+M-3 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ac'),
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.',
+    kind: 'conference',
+    reviews: [
+      {
+        userId: 2,
+        rating: 5,
+        comment: 'Excellent speakers.',
+        createdAt: ISODate('2026-10-15T00:00:00.000Z')
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'RAG',
+          'Generative AI'
+        ]
+      },
+      {
+        name: 'Sam Rivera',
+        organization: 'CSUN',
+        topics: [
+          'Data Systems'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+M-4 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ac'),
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.',
+    kind: 'conference',
+    reviews: [
+      {
+        userId: 2,
+        rating: 5,
+        comment: 'Excellent speakers.',
+        createdAt: ISODate('2026-10-15T00:00:00.000Z')
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'RAG',
+          'Generative AI'
+        ]
+      },
+      {
+        name: 'Sam Rivera',
+        organization: 'CSUN',
+        topics: [
+          'Data Systems'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+M-5 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ac'),
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.',
+    kind: 'conference',
+    reviews: [
+      {
+        userId: 2,
+        rating: 5,
+        comment: 'Excellent speakers.',
+        createdAt: ISODate('2026-10-15T00:00:00.000Z')
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'RAG',
+          'Generative AI'
+        ]
+      },
+      {
+        name: 'Sam Rivera',
+        organization: 'CSUN',
+        topics: [
+          'Data Systems'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+M-6 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ad'),
+    eventId: 1010002,
+    ageRestriction: 18,
+    description: 'Program and guest information for Valley Alternative Live.',
+    genres: [
+      'Rock',
+      'Alternative'
+    ],
+    kind: 'concert',
+    performers: [
+      'Signal Coast',
+      'Static Pines'
+    ],
+    reviews: [],
+    tags: [
+      'Live Music'
+    ]
+  }
+]
+M-7 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ac'),
+    eventId: 1010001,
+    description: 'Program and guest information for AI and Data Science Conference.',
+    kind: 'conference',
+    reviews: [
+      {
+        userId: 2,
+        rating: 5,
+        comment: 'Excellent speakers.',
+        createdAt: ISODate('2026-10-15T00:00:00.000Z')
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'RAG',
+          'Generative AI'
+        ]
+      },
+      {
+        name: 'Sam Rivera',
+        organization: 'CSUN',
+        topics: [
+          'Data Systems'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+M-8 (1 matches)
+[
+  {
+    _id: ObjectId('6b0b6e87bc5d8b8ed77b55ae'),
+    eventId: 1010003,
+    description: 'Program and guest information for Build a Data Dashboard.',
+    kind: 'workshop',
+    materials: [
+      'Laptop',
+      'Sample dataset'
+    ],
+    reviews: [],
+    schedule: [
+      {
+        time: '10:00',
+        session: 'Build a Dashboard',
+        room: 'Lab A'
+      }
+    ],
+    tags: [
+      'Data Science'
+    ]
+  }
+]
